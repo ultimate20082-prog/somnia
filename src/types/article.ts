@@ -4,14 +4,21 @@ export type Topic =
   | "Явления" 
   | "Советы";
 
+// Новая структура для блоков контента
+export type ArticleBlock =
+  | { type: "paragraph"; text: string }
+  | { type: "heading"; text: string }
+  | { type: "list"; items: string[] }
+  | { type: "callout"; title?: string; text: string; variant?: "info" | "warning" | "fact" };
+
 export interface Article {
   id: string;
-  slug: string;       // для URL (например, /articles/fazy-sna)
+  slug: string;
   title: string;
   description: string;
-  content: string;    // Пока просто текст
+  content: ArticleBlock[]; // Заменили string на массив блоков
   topic: Topic;
-  readTime: number;   // Время чтения в минутах
-  date: string;       // Дата публикации
-  image?: string;     // Ссылка на картинку (опционально)
+  readTime: number;
+  date: string;
+  image?: string;
 }
