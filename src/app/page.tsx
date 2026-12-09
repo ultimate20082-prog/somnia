@@ -1,4 +1,5 @@
 import { FeaturedArticles } from "@/components/sections/FeaturedArticles";
+import { TopicsGrid } from "@/components/sections/TopicsGrid";
 import Link from "next/link";
 
 export default function Home() {
@@ -6,11 +7,8 @@ export default function Home() {
     <main className="relative overflow-hidden">
       {/* --- КОСМИЧЕСКИЙ ФОН (Туманности) --- */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-        {/* Фиолетовая туманность */}
         <div className="absolute -top-[20%] -left-[10%] w-[50vw] h-[50vw] rounded-full bg-purple-900/20 blur-[120px] mix-blend-screen" />
-        {/* Голубая туманность */}
         <div className="absolute top-[10%] -right-[10%] w-[40vw] h-[40vw] rounded-full bg-blue-900/20 blur-[100px] mix-blend-screen" />
-        {/* Звездная пыль (мелкие точки через box-shadow) */}
         <div className="absolute top-20 left-1/4 w-1 h-1 bg-white rounded-full shadow-[0_0_10px_2px_rgba(255,255,255,0.8)] opacity-50" />
         <div className="absolute top-40 right-1/3 w-1.5 h-1.5 bg-purple-300 rounded-full shadow-[0_0_15px_3px_rgba(168,85,247,0.6)] opacity-70" />
         <div className="absolute top-80 left-[15%] w-0.5 h-0.5 bg-blue-200 rounded-full shadow-[0_0_8px_1px_rgba(191,219,254,0.8)] opacity-60" />
@@ -53,10 +51,32 @@ export default function Home() {
         </div>
       </section>
 
+      {/* --- БЛОК ТЕМ --- */}
+      <TopicsGrid />
+
       {/* --- СЕКЦИЯ СТАТЕЙ --- */}
-      <div className="relative z-10">
+      <div className="relative z-10 border-t border-white/5 bg-black/20">
         <FeaturedArticles />
       </div>
+
+      {/* --- НАУЧНЫЙ ПОДХОД --- */}
+      <section className="py-24 relative z-10 border-t border-white/5 bg-black/40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="text-3xl md:text-5xl font-display font-bold text-white mb-6">
+              Наука, а не <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">мифы</span>
+            </h2>
+            <p className="text-lg text-blue-100/60 leading-relaxed mb-10">
+              SOMNIA — это не эзотерический блог. Мы опираемся на рецензируемые исследования, данные нейробиологии и доказательную медицину, чтобы объяснять сложные процессы простым языком.
+            </p>
+            <div className="flex flex-wrap justify-center gap-4 text-sm font-medium text-gray-400">
+              <span className="px-4 py-2 rounded-full border border-white/10 bg-white/5">Нейробиология</span>
+              <span className="px-4 py-2 rounded-full border border-white/10 bg-white/5">Сомнология</span>
+              <span className="px-4 py-2 rounded-full border border-white/10 bg-white/5">Психология</span>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
